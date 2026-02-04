@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        margin: 0px;
+        background-color: gray;
+        display: flex;
+        justify-content: center;
+      }
+      .container {
+        background-color: white;
+        padding: 10px;
+        width: 800px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .bill-details {
+        display: flex;
+        flex-direction: column;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      tr,
+      th {
+        padding: 10px;
+        text-align: left;
+      }
+      .first-row {
+        background-color: lightgray;
+      }
+      button {
+        background-color: rgb(39, 134, 243);
+        border: none;
+        padding: 10px;
+        border-radius: 10px;
+        text-align: right;
+      }
+      .company-details {
+        display: flex;
+        flex-direction: column;
+      }
+      .bill-detail-container {
+        display: flex;
+        flex-direction: column;
+      }
+      .btn {
+        display: flex;
+        flex-direction: row;
+      }
+      .total {
+        margin-top: 5px;
+        display: flex;
+        flex-direction: row;
+      }
+      @media print {
+        table,
+        th,
+        td {
+          border: 1px solid black;
+        }
+        .btn {
+          display: none;
+        }
+        h1 {
+          text-align: center;
+        }
+        .bill-details {
+          flex-direction: row;
+          justify-content: space-between;
+        }
+        .company-details {
+        }
+        .bill-detail-container {
+          text-align: end;
+        }
+        .total {
+          flex-direction: row-reverse;
+        }
+        table,
+        tr,
+        th {
+          text-align: center;
+          padding: 10px;
+        }
+        .first-row {
+          background-color: lightgray;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Invoice</h1>
+      <div class="bill-details">
+        <div class="company-details">
+          <span><b>From:</b></span>
+          <span>My Company</span>
+          <span>mycompany@email.com</span>
+        </div>
+
+        <div class="bill-detail-container">
+          <span><b>Invoice #:</b>12345</span>
+          <span><b>Date:</b>01 Feb 2026</span>
+        </div>
+      </div>
+
+      <div class="bill-table">
+        <table>
+          <tr class="first-row">
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+          </tr>
+          <tr>
+            <td>Web design</td>
+            <td>1</td>
+            <td>$500</td>
+            <td>$500</td>
+          </tr>
+          <tr>
+            <td>Hosting</td>
+            <td>1</td>
+            <td>$100</td>
+            <td>$100</td>
+          </tr>
+        </table>
+
+        <div class="total">
+          <span class="total"><b>Grand Total:$600</b></span>
+        </div>
+      </div>
+      <div class="btn">
+        <button>Print Invoice</button>
+      </div>
+    </div>
+  </body>
+</html>
